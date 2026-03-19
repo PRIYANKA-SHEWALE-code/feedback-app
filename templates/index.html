@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Form</title>
+     <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+        input, select, textarea {
+            width: 300px;
+            padding: 8px;
+        }
+        button {
+            padding: 10px;
+            background: black;
+            color: white;
+        }
+        table {
+            border-collapse: collapse;
+        }
+        td, th {
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Submit Feedback</h2>
+
+    <form action="/submit-feedback" method="POST">
+        <input type="text" name="name" placeholder="Name" required><br><br>
+        <input type="email" name="email" placeholder="Email" required><br><br>
+
+        <label>Rating:</label>
+        <select name="rating">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select><br><br>
+
+        <textarea name="comments" placeholder="Comments"></textarea><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <br>
+    <a href="/admin-dashboard">Go to Admin Dashboard</a>
+</body>
+</html>

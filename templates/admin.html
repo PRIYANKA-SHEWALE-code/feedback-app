@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+     <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+        input, select, textarea {
+            width: 300px;
+            padding: 8px;
+        }
+        button {
+            padding: 10px;
+            background: black;
+            color: white;
+        }
+        table {
+            border-collapse: collapse;
+        }
+        td, th {
+            padding: 10px;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>All Feedback</h2>
+<h3>Total Feedback: {{ total }}</h3>
+<h3>Average Rating: {{ avg }}</h3>
+<a href="{{ url_for('export_csv') }}">
+    <button>Export CSV</button>
+</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Rating</th>
+        <th>Comments</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+        <td>{{ row[4] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<canvas id="ratingChart" width="400" height="200"></canvas>
+
+<script>
+    let ratings = [0,0,0,0,0];
+
+    {% for row in data %}
+        ratings[{{ row[3] }} - 1] += 1;
+    {% endfor %}
+
+    const ctx = document.getElementById('ratingChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['1','2','3','4','5'],
+            datasets: [{
+                label: 'Ratings Count',
+                data: ratings
+            }]
+        }
+    });
+</script>
+
+<br>
+<a href="/">Back</a>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
